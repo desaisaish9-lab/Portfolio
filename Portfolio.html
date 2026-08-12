@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saish Desai — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10141c;
+    --panel: #171d29;
+    --line: #2a3242;
+    --text: #e7e9ee;
+    --muted: #9aa3b5;
+    --trace: #58e0c2;   /* circuit-trace teal */
+    --trace-dim: #2f6f63;
+    --accent2: #e8a33d; /* solder-copper amber */
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  /* --- circuit background texture --- */
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 46px 46px;
+    opacity: 0.10;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  header, main, footer{ position:relative; z-index:1; }
+
+  nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 24px 8%;
+    border-bottom: 1px solid var(--line);
+  }
+  nav .logo{
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    letter-spacing:1px;
+    color: var(--trace);
+  }
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap: 28px;
+    font-size: 0.85rem;
+    font-family:'Space Mono', monospace;
+  }
+  nav ul li a{ color: var(--muted); transition: color .2s; }
+  nav ul li a:hover{ color: var(--trace); }
+
+  /* --- hero --- */
+  .hero{
+    padding: 110px 8% 90px;
+    max-width: 900px;
+  }
+  .hero .eyebrow{
+    font-family:'Space Mono', monospace;
+    color: var(--trace);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .hero .eyebrow::before{
+    content:"";
+    width: 8px; height: 8px;
+    background: var(--trace);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--trace);
+  }
+  .hero h1{
+    font-family:'Space Mono', monospace;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+  .hero h1 span{ color: var(--trace); }
+  .hero p.role{
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+    max-width: 560px;
+  }
+  .hero .cta{
+    display:flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-size: 0.85rem;
+    padding: 12px 22px;
+    border: 1px solid var(--trace);
+    border-radius: 3px;
+    color: var(--trace);
+    transition: all .2s;
+  }
+  .btn.solid{
+    background: var(--trace);
+    color: #0b1017;
+  }
+  .btn:hover{ box-shadow: 0 0 16px rgba(88,224,194,0.35); }
+
+  /* --- section shell --- */
+  section{
+    padding: 70px 8%;
+    border-top: 1px solid var(--line);
+    max-width: 1000px;
+  }
+  .section-tag{
+    font-family:'Space Mono', monospace;
+    color: var(--accent2);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  h2{
+    font-family:'Space Mono', monospace;
+    font-size: 1.6rem;
+    margin-bottom: 26px;
+  }
+
+  /* --- about --- */
+  .about p{ color: var(--muted); max-width: 680px; }
+
+  /* --- skills --- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .skill-chip{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--trace);
+    padding: 16px 18px;
+    border-radius: 4px;
+    font-size: 0.92rem;
+  }
+  .skill-chip .k{
+    font-family:'Space Mono', monospace;
+    color: var(--trace);
+    display:block;
+    margin-bottom: 4px;
+    font-size: 0.8rem;
+  }
+  .skill-chip .v{ color: var(--muted); }
+
+  /* --- timeline (education) --- */
+  .timeline{
+    border-left: 2px solid var(--trace-dim);
+    padding-left: 28px;
+    display:flex;
+    flex-direction:column;
+    gap: 30px;
+  }
+  .t-item{ position: relative; }
+  .t-item::before{
+    content:"";
+    position:absolute;
+    left: -34px;
+    top: 4px;
+    width: 10px; height: 10px;
+    background: var(--trace);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--trace);
+  }
+  .t-item .years{
+    font-family:'Space Mono', monospace;
+    color: var(--accent2);
+    font-size: 0.8rem;
+  }
+  .t-item h3{ margin: 4px 0 4px; font-size: 1.05rem; }
+  .t-item p{ color: var(--muted); font-size: 0.92rem; }
+
+  /* --- interests / achievements --- */
+  .pill-row{ display:flex; flex-wrap:wrap; gap: 10px; }
+  .pill{
+    font-family:'Space Mono', monospace;
+    font-size: 0.78rem;
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 20px;
+    color: var(--muted);
+  }
+  .achievement{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 22px;
+    display:flex;
+    gap: 14px;
+    align-items:flex-start;
+  }
+  .achievement .dot{
+    width: 10px; height: 10px;
+    margin-top: 6px;
+    flex: none;
+    background: var(--accent2);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent2);
+  }
+
+  /* --- contact --- */
+  .contact-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 10px;
+  }
+  .contact-card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    border-radius: 4px;
+    font-family:'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+    transition: border-color .2s, color .2s;
+  }
+  .contact-card:hover{ border-color: var(--trace); color: var(--trace); }
+
+  footer{
+    padding: 30px 8%;
+    text-align:center;
+    color: var(--muted);
+    font-family:'Space Mono', monospace;
+    font-size: 0.78rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 560px){
+    nav ul{ gap: 16px; font-size: 0.75rem; }
+    .hero{ padding-top: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">&lt;SD/&gt;</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" style="border-top:none;">
+    <div class="eyebrow">FIRST-YEAR B.E. STUDENT · EXTC</div>
+    <h1>Saish Desai<br><span>builds, codes,<br>and learns in public.</span></h1>
+    <p class="role">
+      Engineering student with a growing interest in coding, electronics
+      and building projects — currently sharpening logic-building skills
+      in Python and getting hands-on with web fundamentals.
+    </p>
+    <div class="cta">
+      <a class="btn solid" href="#contact">Get in touch</a>
+      <a class="btn" href="#skills">View skills</a>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="section-tag">// 01 — ABOUT</div>
+    <h2>About Me</h2>
+    <p>
+      I'm a first-year B.E. student with a strong interest in coding,
+      electronics, and marketing. I'm eager to learn as much as possible
+      to deepen my knowledge and improve my performance in these areas,
+      while also developing strong organizational skills — and I like
+      figuring out how large clubs and committees actually run.
+    </p>
+  </section>
+
+  <section id="skills">
+    <div class="section-tag">// 02 — SKILLS</div>
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-chip"><span class="k">LANGUAGE</span><span class="v">Python — logic building</span></div>
+      <div class="skill-chip"><span class="k">LANGUAGE</span><span class="v">C / C++ — programming fundamentals</span></div>
+      <div class="skill-chip"><span class="k">WEB</span><span class="v">HTML — basic web structure</span></div>
+      <div class="skill-chip"><span class="k">WEB</span><span class="v">CSS — styling and layout</span></div>
+      <div class="skill-chip"><span class="k">SOFT SKILL</span><span class="v">Organization & time management</span></div>
+      <div class="skill-chip"><span class="k">SOFT SKILL</span><span class="v">Coordination & teamwork</span></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-tag">// 03 — EDUCATION</div>
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="years">2025 — 2029</div>
+        <h3>Thadomal Shahani Engineering College</h3>
+        <p>B.E. in Electronics & Telecommunication (EXTC)</p>
+      </div>
+      <div class="t-item">
+        <div class="years">2023 — 2025</div>
+        <h3>Narayana Jr College</h3>
+        <p>Higher Secondary Education</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="section-tag">// 04 — INTERESTS</div>
+    <h2>Interests</h2>
+    <div class="pill-row">
+      <span class="pill">Coding</span>
+      <span class="pill">Electrical & Electronics</span>
+      <span class="pill">Constructing Projects</span>
+      <span class="pill">Organizing Events</span>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="section-tag">// 05 — ACHIEVEMENTS</div>
+    <h2>Achievements</h2>
+    <div class="achievement">
+      <div class="dot"></div>
+      <div>
+        <strong>Google Cloud Study Jams</strong>
+        <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;">
+          Completed the program hosted by Google Developer Group.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-tag">// 06 — CONTACT</div>
+    <h2>Get in Touch</h2>
+    <div class="contact-row">
+      <a class="contact-card" href="tel:8104389459">📞 8104389459</a>
+      <a class="contact-card" href="mailto:Desaisaish9@gmail.com">✉ Desaisaish9@gmail.com</a>
+      <a class="contact-card" href="https://www.linkedin.com/in/saishdesai1811" target="_blank" rel="noopener">in/saishdesai1811</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Saish Desai — built with HTML & CSS
+</footer>
+
+</body>
+</html>
